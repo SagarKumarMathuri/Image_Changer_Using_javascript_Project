@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Changer</title>
+    <style>
+      body {
+        background-color: black;
+        color: white;
+        text-align: center;
+      }
+      .image_container {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .image_container img {
+        height: 500px;
+        width: 900px;
+        border: 1px solid yellowgreen;
+      }
+      .image_container h2 {
+        padding: 10px;
+        border: 1px solid white;
+        border-radius: 10px;
+        background-color: blueviolet;
+        color: azure;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Image changer</h1>
+    <div class="image_container">
+      <img
+        src="https://cdn.pixabay.com/photo/2022/03/05/10/38/hinduism-7048889_1280.jpg"
+        alt=""
+      />
+      <h2>TAMILNADU</h2>
+
+      <script>
+        let img = document.querySelector("img");
+        let h2 = document.querySelector("h2");
+        let prevImg = img.src;
+        let prevText = h2.innerText;
+
+        img.addEventListener("mouseover", () => {
+          img.src =
+            "https://cdn.pixabay.com/photo/2021/11/19/04/51/temple-6808093_1280.jpg";
+          h2.innerText = "Odisha";
+          img.style.border = "1px solid yellow";
+        });
+        img.addEventListener("mouseleave", () => {
+          img.src = prevImg;
+          h2.innerText = prevText;
+          img.style.border = "1px solid purple";
+        });
+      </script>
+    </div>
+  </body>
+</html>
